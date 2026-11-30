@@ -4,9 +4,3 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
   unrs-resolver: true
-minimumReleaseAgeExclude:
-  - vite@8.3.5
-overrides:
-  # Patch-level security override for an exact upstream pin; drop once
-  # monaco-editor releases with a newer dompurify.
-  dompurify: 3.4.17
