@@ -155,7 +155,7 @@ final readonly class TaskProvider implements TaskProviderInterface
 	 * Combines the tag-based include list with the subtask hierarchy filter.
 	 *
 	 * @param list<int>|null $tagTaskIds
-	 * @return array{0: list<int>|null, 1: list<int>|null} [includeIds, excludeIds]
+	 * @return list{list<int>|null, list<int>|null} [includeIds, excludeIds]
 	 */
 	private function resolveSubtaskFilter(Workspace $workspace, SubtaskFilterEnum $filter, ?array $tagTaskIds): array
 	{

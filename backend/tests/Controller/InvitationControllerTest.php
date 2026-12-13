@@ -109,7 +109,7 @@ final class InvitationControllerTest extends IntegrationTestCase
 		self::assertSame('3600', $response->getHeaderLine('Retry-After'));
 	}
 
-	/** @return array{0:string,1:Invitation} */
+	/** @return list{string, Invitation} */
 	private function seedInvitation(Workspace $workspace, User $inviter, string $email): array
 	{
 		$repo = $this->container->get(InvitationRepository::class);

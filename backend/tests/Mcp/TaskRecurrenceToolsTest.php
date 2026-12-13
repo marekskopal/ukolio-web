@@ -76,7 +76,7 @@ final class TaskRecurrenceToolsTest extends IntegrationTestCase
 		$recurrenceTools->setTaskRecurrence($task->id, cadence: 'Yearly');
 	}
 
-	/** @return array{0:TaskTools,1:TaskRecurrenceTools} */
+	/** @return list{TaskTools, TaskRecurrenceTools} */
 	private function bootAs(User $user): array
 	{
 		$ctx = AppHarness::container()->get(McpUserContextInterface::class);

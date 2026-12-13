@@ -88,7 +88,7 @@ final class TaskTemplateToolsTest extends IntegrationTestCase
 		self::assertSame('Third time', $named->name);
 	}
 
-	/** @return array{0:TaskTools,1:TaskTemplateTools} */
+	/** @return list{TaskTools, TaskTemplateTools} */
 	private function bootAs(User $user): array
 	{
 		$ctx = AppHarness::container()->get(McpUserContextInterface::class);

@@ -267,7 +267,7 @@ final class TaskBulkControllerTest extends IntegrationTestCase
 		self::assertSame($expectedIds, $meta['succeededIds']);
 	}
 
-	/** @return array{0:int,1:int} */
+	/** @return list{int, int} */
 	private function statusIds(int $projectId): array
 	{
 		$workflowRepo = $this->container->get(WorkflowRepository::class);

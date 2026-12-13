@@ -268,7 +268,7 @@ final class TaskToolsTest extends IntegrationTestCase
 		self::assertCount(1, $taskTools->listTasks($project->id)->tasks);
 	}
 
-	/** @return array{0:TaskTools,1:WorkflowTools} */
+	/** @return list{TaskTools, WorkflowTools} */
 	private function bootAs(User $user): array
 	{
 		$ctx = AppHarness::container()->get(McpUserContextInterface::class);

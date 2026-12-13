@@ -251,7 +251,7 @@ final readonly class TaskRecurrenceProvider implements TaskRecurrenceProviderInt
 	/**
 	 * The new occurrence's due date is the scheduled date; the start↔due span is preserved.
 	 *
-	 * @return array{0: ?DateTimeImmutable, 1: ?DateTimeImmutable} [dueDate, startDate]
+	 * @return list{?DateTimeImmutable, ?DateTimeImmutable} [dueDate, startDate]
 	 */
 	private function shiftDates(Task $carrier, DateTimeImmutable $occurrenceDate): array
 	{

@@ -3,8 +3,8 @@ FROM mlocati/php-extension-installer:2.13.4 AS php-extension-installer
 # Thread-safe (ZTS) v8js build, matching FrankenPHP's embedded ZTS PHP. Provides
 # ext-v8js for the low-code scripting sandbox (U-80); see php-v8js-docker. Pinned
 # to a digest for reproducible, tamper-evident builds (tag kept for readability).
-FROM marekskopal/php-v8js:8.5-zts-alpine@sha256:ded66bf2b680c39002fa2ca6f1c9db968dbf0903de19daee64ad740ded11942b AS v8js
-FROM dunglas/frankenphp:1.14.0-php8.5.13-alpine AS php
+FROM marekskopal/php-v8js:8.5-zts-alpine@sha256:be6ad9c1a3594dedb85ad31f95a0425b53db8f9fbba6da6dbd2f253d850d5def AS v8js
+FROM dunglas/frankenphp:1.14.1-php8.5.13-alpine AS php
 
 COPY --from=php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 

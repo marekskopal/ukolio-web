@@ -106,7 +106,7 @@ final class EventToolsTest extends IntegrationTestCase
 		$eventTools->listEvents(type: 'NotARealType');
 	}
 
-	/** @return array{0: TaskTools, 1: EventTools} */
+	/** @return list{TaskTools, EventTools} */
 	private function bootAs(User $user): array
 	{
 		$ctx = AppHarness::container()->get(McpUserContextInterface::class);

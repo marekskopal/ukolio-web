@@ -6,6 +6,7 @@ namespace Ukolio\Tests\Service\Script;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use RuntimeException;
@@ -21,21 +22,21 @@ final class HttpFetcherTest extends TestCase
 		$method->invoke(new HttpFetcher(), $url, $allowed);
 	}
 
+	#[DoesNotPerformAssertions]
 	public function testEmptyAllowlistAllowsAnyHost(): void
 	{
-		$this->expectNotToPerformAssertions();
 		$this->assertHostAllowed('https://anything.example.com/x', []);
 	}
 
+	#[DoesNotPerformAssertions]
 	public function testExactHostMatchIsAllowed(): void
 	{
-		$this->expectNotToPerformAssertions();
 		$this->assertHostAllowed('https://hooks.slack.com/services/x', ['hooks.slack.com']);
 	}
 
+	#[DoesNotPerformAssertions]
 	public function testSubdomainOfAllowedHostIsAllowed(): void
 	{
-		$this->expectNotToPerformAssertions();
 		$this->assertHostAllowed('https://api.github.com/repos', ['github.com']);
 	}
 

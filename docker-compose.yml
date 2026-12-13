@@ -164,14 +164,14 @@ services:
             - dev
 
     adminer:
-        image: adminer:6.3.1
+        image: adminer:6.3.2
         restart: unless-stopped
         networks:
             - frontend
             - backend
 
     mailpit:
-        image: axllent/mailpit:v1.34
+        image: axllent/mailpit:v1.35
         restart: unless-stopped
         networks:
             - backend
@@ -200,13 +200,13 @@ services:
             - dev
 
     memcached:
-        image: memcached:1.6.45-alpine
+        image: memcached:1.6.46-alpine
         restart: unless-stopped
         networks:
             - backend
 
     redis:
-        image: redis:8.12.0-alpine
+        image: redis:8.12.2-alpine
         restart: unless-stopped
         environment:
             REDIS_PASSWORD: ${REDIS_PASSWORD}

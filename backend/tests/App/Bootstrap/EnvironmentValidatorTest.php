@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Ukolio\Tests\App\Bootstrap;
 
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Ukolio\App\Bootstrap\EnvironmentValidator;
@@ -42,10 +43,9 @@ final class EnvironmentValidatorTest extends TestCase
 		];
 	}
 
+	#[DoesNotPerformAssertions]
 	public function testPassesWithStrongEnv(): void
 	{
-		$this->expectNotToPerformAssertions();
-
 		$validator = new EnvironmentValidator(self::baseEnv());
 		$validator->validate();
 	}
@@ -200,10 +200,9 @@ final class EnvironmentValidatorTest extends TestCase
 		$validator->validate();
 	}
 
+	#[DoesNotPerformAssertions]
 	public function testProductionAcceptsRotatedSecrets(): void
 	{
-		$this->expectNotToPerformAssertions();
-
 		$env = self::baseEnv();
 		$env['APP_ENV'] = 'production';
 
@@ -225,10 +224,9 @@ final class EnvironmentValidatorTest extends TestCase
 		$validator->validate();
 	}
 
+	#[DoesNotPerformAssertions]
 	public function testDevelopmentSkipsProductionSecretCheck(): void
 	{
-		$this->expectNotToPerformAssertions();
-
 		$env = self::baseEnv();
 		$env['MYSQL_PASSWORD'] = 'ukolio';
 		$env['MYSQL_ROOT_PASSWORD'] = 'ukolio';
@@ -282,10 +280,9 @@ final class EnvironmentValidatorTest extends TestCase
 		$validator->validate();
 	}
 
+	#[DoesNotPerformAssertions]
 	public function testProductionAcceptsExplicitOriginList(): void
 	{
-		$this->expectNotToPerformAssertions();
-
 		$env = self::baseEnv();
 		$env['APP_ENV'] = 'production';
 		$env['BACKEND_CORS_ALLOWED_ORIGIN'] = 'https://app.example.com, https://staging.example.com';

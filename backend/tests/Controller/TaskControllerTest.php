@@ -311,7 +311,7 @@ final class TaskControllerTest extends IntegrationTestCase
 	 * Build the two-workspace scaffold used by every cross-workspace test:
 	 * an owner with workspace A holding one task; a separate intruder in workspace B.
 	 *
-	 * @return array{0:Project,1:User,2:int,3:string}
+	 * @return list{Project, User, int, string}
 	 *   [project in A, intruder user, first-status id in A, task code in A]
 	 */
 	private function seedCrossWorkspace(): array
@@ -404,7 +404,7 @@ final class TaskControllerTest extends IntegrationTestCase
 		self::assertSame(404, $response->getStatusCode());
 	}
 
-	/** @return array{0:int,1:int} */
+	/** @return list{int, int} */
 	private function statusIds(int $projectId): array
 	{
 		$workflowRepo = $this->container->get(WorkflowRepository::class);

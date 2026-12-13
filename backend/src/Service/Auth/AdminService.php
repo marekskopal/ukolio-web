@@ -126,7 +126,6 @@ final readonly class AdminService implements AdminServiceInterface
 		if ($systemRole !== null && $systemRole !== $target->systemRole) {
 			if (
 				$target->systemRole === SystemRoleEnum::SystemAdmin
-				&& $systemRole !== SystemRoleEnum::SystemAdmin
 				&& $this->userRepository->countSystemAdmins() <= 1
 			) {
 				throw new RuntimeException('Cannot demote the last system administrator.');

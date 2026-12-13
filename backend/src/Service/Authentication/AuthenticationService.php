@@ -30,6 +30,8 @@ final readonly class AuthenticationService implements AuthenticationServiceInter
 	{
 		$user = $this->userProvider->getUserByEmail($credentials->email);
 		if ($user === null) {
+			// Result is irrelevant: the call only equalises timing with the real-user path.
+			//@phpstan-ignore-next-line function.resultUnused
 			password_verify($credentials->password, self::DummyPasswordHash);
 
 			throw new AuthenticationException('Invalid credentials.');

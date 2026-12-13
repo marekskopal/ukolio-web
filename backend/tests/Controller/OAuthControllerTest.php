@@ -135,7 +135,7 @@ final class OAuthControllerTest extends IntegrationTestCase
 		self::assertSame(400, $authorize->getStatusCode());
 	}
 
-	/** @return array{0:string,1:string} [verifier, S256 challenge] */
+	/** @return list{string, string} [verifier, S256 challenge] */
 	private function pkcePair(): array
 	{
 		$verifier = bin2hex(random_bytes(32));

@@ -4,3 +4,7 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
   unrs-resolver: true
+overrides:
+  # Security override for an exact upstream pin (monaco-editor → dompurify 3.4.17,
+  # GHSA high/medium fixed in 3.5.0); drop once monaco-editor ships a newer dompurify.
+  dompurify: 3.5.1

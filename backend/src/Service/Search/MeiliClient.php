@@ -153,7 +153,7 @@ final class MeiliClient
 	/**
 	 * @param array<array-key, mixed> $formatted
 	 * @param array<array-key, mixed> $hit
-	 * @return array{0: ?string, 1: string}
+	 * @return list{?string, string}
 	 */
 	private function pickSnippet(array $formatted, array $hit): array
 	{

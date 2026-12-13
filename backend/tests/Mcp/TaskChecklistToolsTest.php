@@ -63,7 +63,7 @@ final class TaskChecklistToolsTest extends IntegrationTestCase
 		$checklistTools->toggleChecklistItem(999999, true);
 	}
 
-	/** @return array{0:TaskTools,1:TaskChecklistTools} */
+	/** @return list{TaskTools, TaskChecklistTools} */
 	private function bootAs(User $user): array
 	{
 		$ctx = AppHarness::container()->get(McpUserContextInterface::class);

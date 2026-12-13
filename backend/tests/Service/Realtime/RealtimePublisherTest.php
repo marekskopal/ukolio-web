@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Ukolio\Tests\Service\Realtime;
 
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use Symfony\Component\Mercure\HubInterface;
@@ -80,6 +81,7 @@ final class RealtimePublisherTest extends TestCase
 		self::assertSame(9, $payload['commentId']);
 	}
 
+	#[DoesNotPerformAssertions]
 	public function testHubExceptionsAreSwallowed(): void
 	{
 		$hub = new class implements HubInterface {
@@ -113,6 +115,5 @@ final class RealtimePublisherTest extends TestCase
 
 		// Must not throw — realtime is best-effort.
 		$publisher->publish(EventTypeEnum::TaskCreated, workspaceId: 1, projectId: 2, taskId: 3);
-		$this->expectNotToPerformAssertions();
 	}
 }
