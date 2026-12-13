@@ -1,6 +1,6 @@
 FROM mlocati/php-extension-installer:2.13.4 AS php-extension-installer
 FROM composer:2.11.3 AS composer
-FROM node:26.13.1 AS node
+FROM node:26.15.0 AS node
 FROM php:8.5.13-apache AS php
 
 COPY --from=php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
