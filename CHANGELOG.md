@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-12-18
+
+### Changed
+
+- PHP upgraded to 8.5.14 (FrankenPHP 1.14.2), with the `php-v8js` script
+  extension rebuilt for it.
+- Backend dependencies bumped: Symfony components 8.2, `firebase/php-jwt`
+  7.3.1, `php-amqplib` 3.8, `marekskopal/orm` 2.0.4, PHPStan 2.4, and
+  PHPUnit 13.5.4.
+- Frontend dependencies bumped: Angular 22.3.3, `@angular/cdk` 22.3.4,
+  `@ngx-translate` 18.2, `marked` 18.4.2, `monaco-editor` 0.58,
+  `@analogjs/vite-plugin-angular` 3.2, Sass 2.1, typescript-eslint 8.76,
+  ESLint 10.17, Vitest 5.1.2, and Playwright 1.66.
+- Base images bumped: Node 26.15.1, nginx 1.31.11, Redis 8.12.2,
+  RabbitMQ 4.4.2, Memcached 1.6.47, Mailpit 1.35, and Adminer 6.3.2.
+- GitHub Actions workflows moved to the latest major versions of their
+  actions.
+
+### Security
+
+- `predis/predis` upgraded to 3.8.1, fixing GHSA-wv76-v8xg-gx83.
+- Transitive `dompurify` (via `monaco-editor`) overridden to 3.5.1, fixing
+  GHSA-hrxw-jjj6-2g2j and GHSA-qm7q-q8h9-jg8q.
+- Transitive `minimatch` (dev tooling) upgraded to 11.0.13, fixing
+  GHSA-3924-r96c-gp9w.
+
+**Upgrade notes:** rebuild the backend, frontend, and proxy images and pull
+the new `redis`, `rabbitmq`, and `memcached` images. No database migrations.
+
 ## [1.5.2] - 2026-11-19
 
 ### Changed
@@ -327,7 +356,8 @@ first-class actors.
   return `400 Bad Request` instead of `500`, and are logged at warning rather
   than error level.
 
-[Unreleased]: https://github.com/marekskopal/ukolio/compare/v1.5.2...HEAD
+[Unreleased]: https://github.com/marekskopal/ukolio/compare/v1.5.3...HEAD
+[1.5.3]: https://github.com/marekskopal/ukolio/releases/tag/v1.5.3
 [1.5.2]: https://github.com/marekskopal/ukolio/releases/tag/v1.5.2
 [1.5.1]: https://github.com/marekskopal/ukolio/releases/tag/v1.5.1
 [1.5.0]: https://github.com/marekskopal/ukolio/releases/tag/v1.5.0
