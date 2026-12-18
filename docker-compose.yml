@@ -200,7 +200,7 @@ services:
             - dev
 
     memcached:
-        image: memcached:1.6.46-alpine
+        image: memcached:1.6.47-alpine
         restart: unless-stopped
         networks:
             - backend
@@ -223,7 +223,7 @@ services:
             - ukolio_redis:/data
 
     rabbitmq:
-        image: rabbitmq:4.4.1-alpine
+        image: rabbitmq:4.4.2-alpine
         restart: unless-stopped
         environment:
             RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
