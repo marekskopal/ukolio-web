@@ -82,12 +82,11 @@ final readonly class TaskCommentTools
 	{
 		$user = $this->userContext->getUser();
 		$comment = $this->taskCommentProvider->getComment($commentId);
-		$workspace = $comment?->task->project->workspace;
-		if ($comment === null || $workspace === null || !$this->workspaceProvider->isMember($user, $workspace)) {
+		if ($comment === null || !$this->workspaceProvider->isMember($user, $comment->task->project->workspace)) {
 			throw new RuntimeException(sprintf('Comment %d not found.', $commentId));
 		}
 
-		if (!$this->permissionChecker->canEditTaskComment($user, $workspace, $comment)) {
+		if (!$this->permissionChecker->canEditTaskComment($user, $comment->task->project->workspace, $comment)) {
 			throw new RuntimeException('You do not have permission to edit this comment.');
 		}
 
