@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.4] - 2026-12-25
+
+### Changed
+
+- FrankenPHP upgraded to 1.14.3 (PHP stays at 8.5.14), with a refreshed
+  `php-v8js` script extension image.
+- `marekskopal/router` upgraded to 2.0: conflicting or invalid routes now fail
+  when the application starts instead of when a request reaches them. The API
+  routes are unchanged.
+- Backend dependencies bumped: `predis/predis` 3.8.2, PHPStan 2.4.1, and
+  PHPUnit 13.5.5.
+- Frontend dependencies bumped: Angular 22.3.4, `@angular/cdk` 22.3.5,
+  `marked` 18.4.4, `@analogjs/vite-plugin-angular` 3.2.1, Sass 2.3,
+  angular-eslint 22.9, typescript-eslint 8.77, and Playwright 1.66.1.
+
+### Security
+
+- Transitive `phpseclib/phpseclib` (via `php-amqplib`) upgraded to 4.0.5,
+  fixing 13 advisories, four of them high severity: GHSA-478c-p38v-pmrx,
+  GHSA-xhwq-rw23-wrqv, GHSA-5hm9-gccv-p9qx, and GHSA-r4vx-8c4x-f5m8.
+
+**Upgrade notes:** rebuild the backend and frontend images. No database
+migrations.
+
 ## [1.5.3] - 2026-12-18
 
 ### Changed
@@ -356,7 +380,8 @@ first-class actors.
   return `400 Bad Request` instead of `500`, and are logged at warning rather
   than error level.
 
-[Unreleased]: https://github.com/marekskopal/ukolio/compare/v1.5.3...HEAD
+[Unreleased]: https://github.com/marekskopal/ukolio/compare/v1.5.4...HEAD
+[1.5.4]: https://github.com/marekskopal/ukolio/releases/tag/v1.5.4
 [1.5.3]: https://github.com/marekskopal/ukolio/releases/tag/v1.5.3
 [1.5.2]: https://github.com/marekskopal/ukolio/releases/tag/v1.5.2
 [1.5.1]: https://github.com/marekskopal/ukolio/releases/tag/v1.5.1
