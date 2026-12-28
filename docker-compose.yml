@@ -164,7 +164,7 @@ services:
             - dev
 
     adminer:
-        image: adminer:6.3.2
+        image: adminer:6.3.4
         restart: unless-stopped
         networks:
             - frontend
